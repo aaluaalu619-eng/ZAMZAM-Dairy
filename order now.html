@@ -380,7 +380,7 @@
       const encodedMsg = encodeURIComponent(message);
 
       if (method === 'whatsapp') {
-        window.open(`https://wa.me{MY_WHATSAPP_NUMBER}?text=${encodedMsg}`, '_blank');
+        window.open(`https://wa.me/+918493968768?text=${encodedMsg}`, '_blank');
       } else if (method === 'email') {
         const subject = encodeURIComponent(`New Dairy Order from ${name}`);
         window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${encodedMsg}`;
