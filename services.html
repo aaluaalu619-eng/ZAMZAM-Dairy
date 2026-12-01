@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Protects your site from basic malicious cross-scripting injections -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Shud Cow Milk</title>
+    <style>
+        /* Base Reset and Premium Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f7f6 0%, #e9f0ee 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #2c3e50;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Integrated Header Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-container a {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container a:hover {
+            color: #1e293b;
+            background: rgba(46, 125, 50, 0.08);
+        }
+
+        .nav-container a.active {
+            background: #2e7d32;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.3);
+        }
+
+        /* Main Content Layout Wrapper */
+        .main-container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            padding: 50px 40px;
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Image Display Layout Box */
+        .brand-image-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .brand-image-container img {
+            max-height: 90px;
+            object-fit: contain;
+            border-radius: 16px;
+        }
+
+        /* Typography Formatting Elements */
+        h1 {
+            color: #1a2e26;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        /* High-Visibility Notice Box for Safety */
+        .notice-card {
+            background-color: #fffaf0;
+            border-left: 5px solid #d97706;
+            padding: 24px;
+            border-radius: 16px;
+            text-align: left;
+            margin-bottom: 45px;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.03);
+        }
+
+        .notice-card h3 {
+            color: #b45309;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notice-card p {
+            font-size: 0.98rem;
+            color: #451a03;
+            line-height: 1.7;
+        }
+
+        /* Service Area Layout Formatting Elements */
+        .service-section h2 {
+            font-size: 1.6rem;
+            color: #1a2e26;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        /* Fluid Badge Grid Block Framework */
+        .location-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+            margin-bottom: 40px;
+        }
+
+        .location-badge {
+            background: #f0f4f2;
+            color: #2c4a3e;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border: 1px solid #e1eae6;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .location-badge:hover {
+            background: #2e7d32;
+            color: #ffffff;
+            border-color: #2e7d32;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(46, 125, 50, 0.15);
+        }
+
+        /* Integrated Premium Contact Footer */
+        .contact-footer {
+            border-top: 1px solid #edf2f0;
+            padding-top: 30px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-call {
+            background: #2e7d32;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn-call:hover {
+            background: #225e25;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-gmail {
+            background: #ffffff;
+            color: #ea4335;
+            border: 2px solid #f8d7da;
+        }
+
+        .btn-gmail:hover {
+            background: #fdf2f2;
+            border-color: #ea4335;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Integrated Header Navigation Grid Block Layout -->
+    <nav class="nav-container">
+        <a href="index.html">home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="order now.html">order now</a>
+    </nav>
+
+    <!-- Main Content Layout Wrapper -->
+    <div class="main-container">
+
+        <!-- Image Display Layout Box -->
+        <div class="brand-image-container">
+            <img src="07.jpg" alt="Platform Banner" onerror="this.style.display='none'">
+        </div>
+
+        <h1>Our Online Platform to Reach Out to Customers</h1>
+
+        <!-- High-Visibility Notice Box for Safety -->
+        <div class="notice-card">
+            <h3>⚠️ Important Payment Notice</h3>
+            <p>
+                We **do not** collect or ask for online payments. Please be aware that our web portal operates strictly on a **Cash on Delivery (COD)** basis. Payment is only collected in cash after your fresh cow milk is delivered directly to you with real facial interaction.
+                <br><br>
+                If you ever receive a request for an online payment, **do not pay**. Please immediately call our help number or reach out to us via email. You can tap **Order Now** in the menu above to place your order for Shud home-based cow milk.
+            </p>
+        </div>
+
+        <!-- Service Area Layout Section -->
+        <div class="service-section">
+            <h2>Our Service Areas</h2>
+            
+            <!-- Fluid Badge Grid Block Framework -->
+            <div class="location-grid">
+                <span class="location-badge">Malapora</span>
+                <span class="location-badge">Heewan</span>
+                <span class="location-badge">Audoora</span>
+                <span class="location-badge">Wansran</span>
+                <span class="location-badge">Numblan</span>
+                <span class="location-badge">Khal Gulistan</span>
+                <span class="location-badge">Dangerpora</span>
+                <span class="location-badge">Naradari</span>
+                <span class="location-badge">Taripora</span>
+                <span class="location-badge">Kawhar</span>
+                <span class="location-badge">Pehliharn</span>
+                <span class="location-badge">Fatehgarh</span>
+                <span class="location-badge">Sheeri</span>
+                <span class="location-badge">Zogiyar</span>
+                <span class="location-badge">Zandfarn</span>
+                <span class="location-badge">Bdmulla</span>
+                <span class="location-badge">Kalebn</span>
+                <span class="location-badge">Main Baramulla</span>
+            </div>
+        </div>
+
+        <!-- NEW: Beautiful Integrated Contact Buttons inside Card layout -->
+        <div class="contact-footer">
+            <a href="tel:+919596979107" class="contact-btn btn-call">📞 Call Us Now</a>
+            <a href="mailto:aaluaalu619@gmail.com" class="contact-btn btn-gmail">✉️ Gmail</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

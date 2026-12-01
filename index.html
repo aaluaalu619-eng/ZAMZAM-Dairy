@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Protects your site from basic malicious cross-scripting injections -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dairy Adventure - Pure, Natural & Handmade</title>
+    <!-- Google Fonts for Elegant Typography -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        /* Modern Reset & CSS Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-color: #2B547E; /* Deep Milk Blue */
+            --accent-color: #D4AF37;  /* Premium Cream Gold */
+            --bg-light: #F4F7F6;      /* Off-White Soft Cream */
+            --text-dark: #2C3E50;     /* Charcoal Text */
+            --text-muted: #7F8C8D;    /* Gray Text */
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* 1. Header & Navigation */
+        header {
+            background-color: #ffffff;
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .logo-container img {
+            max-width: 140px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* 2. Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(244,247,246,0.95)), url('06.jpg') no-repeat center center/cover;
+            text-align: center;
+            padding: 100px 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto 35px auto;
+            color: var(--text-dark);
+            font-weight: 300;
+        }
+
+        .hero br {
+            display: block;
+            content: "";
+            margin-top: 8px;
+        }
+
+        /* 3. Services (Video Section) */
+        .services-section {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 30px auto;
+            border-radius: 2px;
+        }
+
+        .video-container {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        .video-container video {
+            width: 100%;
+            max-height: 450px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* 4. Social Media Grid Section */
+        .social-section {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .social-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .social-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .social-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .social-card-body {
+            padding: 20px;
+        }
+
+        .social-card-body h3 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .social-card-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* 5. Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            margin-top: 80px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 1.8rem; }
+            nav { gap: 15px; }
+            nav a { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation Area -->
+    <header>
+        <div class="logo-container">
+            <!-- Central Logo from your template -->
+            <img src="06.jpg" alt="Dairy Adventure Logo">
+        </div>
+        <nav>
+            <a href="index.html" class="active">home</a>
+            <a href="services.html">services</a>
+            <a href="order now.html">order now</a>
+        </nav>
+    </header>
+
+    <!-- Brand Intro/Hero Section -->
+    <section class="hero">
+        <h1>A New Adventure in Milk Supply.</h1>
+        <p>
+            We believe that simple, natural Cow Milk taste best. Our Milk selection is lovingly Cow base in small batches right in the heart of our community, Delivering only fresh & pure Cow Milk filled with a spirit of adventure and discovery.
+        </p>
+    </section>
+
+    <!-- Interactive Social Links Section -->
+    <section class="social-section">
+        <h2 class="section-title">Get In Touch</h2>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Connect with us on your favorite platform to Order COW MILK / PANEER & Dhi. Place custom orders.</p>
+        
+        <div class="social-grid">
+       <!-- Platform 1 -->
+<a href="tel:+919596979107" style="text-decoration: none;">
+    <div class="social-card">
+        <img src="01.jpg" alt="Call Support">
+        <div class="social-card-body">
+            <h3>Direct Call</h3>
+            <p>Click here to call us instantly</p>
+        </div>
+    </div>
+</a>
+
+        <!-- Platform 2 -->
+<a href="tel:+919596979107" style="text-decoration: none;">
+    <div class="social-card">
+        <img src="02.jpg" alt="Call Support">
+        <div class="social-card-body">
+            <h3>Direct Call</h3>
+            <p>Click here to call us instantly</p>
+        </div>
+    </div>
+</a>
+      
+
+   <!-- Platform 3 -->
+<a href="tel:+919596979107" style="text-decoration: none;">
+    <div class="social-card">
+        <img src="13.jpg" alt="Call Support">
+        <div class="social-card-body">
+            <h3>Direct Call</h3>
+            <p>Click here to call us instantly</p>
+        </div>
+    </div>
+</a>
+        
+
+<!-- Platform 4 -->
+<a href="tel:+919596979107" style="text-decoration: none;">
+    <div class="social-card">
+        <img src="11.jpg" alt="Call Support">
+        <div class="social-card-body">
+            <h3>Direct Call</h3>
+            <p>Click here to call us instantly</p>
+        </div>
+    </div>
+</a>
+
+
+<!-- Platform 5 -->
+<a href="tel:+919596979107" style="text-decoration: none;">
+    <div class="social-card">
+        <img src="03.jpg" alt="Call Support">
+        <div class="social-card-body">
+            <h3>Direct Call</h3>
+            <p>Click here to call us instantly</p>
+        </div>
+    </div>
+</a>
+
+<!-- Platform 6 -->
+<a href="tel:+919596979107" style="text-decoration: none;">
+    <div class="social-card">
+        <img src="09.jpg" alt="Call Support">
+        <div class="social-card-body">
+            <h3>Direct Call</h3>
+            <p>Click here to call us instantly</p>
+        </div>
+    </div>
+</a>
+
+
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer>
+        <p>&copy; 2026 ZAMZAM Dairy. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

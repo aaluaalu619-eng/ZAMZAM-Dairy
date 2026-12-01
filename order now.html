@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+ </div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="services.html">Services</a>
+            <a href="order now.html">Order Now</a>
+        </nav>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Dairy Order - Milk, Curd & Paneer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #1f2937;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.8rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .item-info p {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .item-price {
+      font-weight: 600;
+      color: #111827;
+      margin-top: 4px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls button {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .qty-controls button:hover {
+      background: #e5e7eb;
+    }
+
+    .qty {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .order-details-box {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    .order-details-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #374151;
+    }
+
+    .order-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .order-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .empty-msg {
+      color: #9ca3af;
+      font-style: italic;
+      font-size: 0.88rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.15rem;
+      border-top: 2px solid #e5e7eb;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp {
+      background-color: #16a34a;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803d;
+    }
+
+    .btn-email {
+      background-color: #2563eb;
+    }
+
+    .btn-email:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Fresh Dairy Order</h1>
+
+  <div class="container">
+    <!-- Left Column: Dairy Menu -->
+    <div class="card">
+      <h2>1. Select Dairy Items</h2>
+
+      <div class="menu-item" data-name="Fresh Milk (1 Litre)" data-price="60">
+        <div class="item-info">
+          <h3>Fresh Milk</h3>
+          <p>Pure farm-fresh milk (per Litre)</p>
+          <div class="item-price">₹60 / L</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" onclick="updateQty(this, -1)">-</button>
+          <span class="qty">0</span>
+          <button type="button" onclick="updateQty(this, 1)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item" data-name="Fresh Curd / Dahi (500g)" data-price="45">
+        <div class="item-info">
+          <h3>Fresh Curd (Dahi)</h3>
+          <p>Thick & creamy homemade-style curd (500g)</p>
+          <div class="item-price">₹45 / 500g</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" onclick="updateQty(this, -1)">-</button>
+          <span class="qty">0</span>
+          <button type="button" onclick="updateQty(this, 1)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item" data-name="Fresh Paneer (250g)" data-price="110">
+        <div class="item-info">
+          <h3>Fresh Paneer</h3>
+          <p>Soft malai paneer (250g pack)</p>
+          <div class="item-price">₹110 / 250g</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" onclick="updateQty(this, -1)">-</button>
+          <span class="qty">0</span>
+          <button type="button" onclick="updateQty(this, 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Customer & Order Details -->
+    <div class="card">
+      <h2>2. Customer & Order Details</h2>
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="name">Customer Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Mobile Number</label>
+          <input type="tel" id="phone" placeholder="Enter your mobile number" required />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Delivery Address</label>
+          <textarea id="address" rows="3" placeholder="House no., street, locality" required></textarea>
+        </div>
+
+        <!-- Live Itemized Order Details -->
+        <div class="order-details-box">
+          <h3>Order Details</h3>
+          <ul class="order-list" id="orderSummaryList">
+            <li class="empty-msg">No items selected yet.</li>
+          </ul>
+          <div class="total-row">
+            <span>Total Amount</span>
+            <span id="total">₹0</span>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-whatsapp" onclick="sendOrder('whatsapp')">
+            Send Order on WhatsApp
+          </button>
+          <button type="button" class="btn btn-email" onclick="sendOrder('email')">
+            Send Order via Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const MY_WHATSAPP_NUMBER = "919596979107";
+    const MY_EMAIL = "aaluaalu619@gmail.com";
+
+    function updateQty(btn, change) {
+      const qtySpan = btn.parentElement.querySelector('.qty');
+      let currentQty = Math.max(0, parseInt(qtySpan.textContent) + change);
+      qtySpan.textContent = currentQty;
+      updateOrderDetails();
+    }
+
+    function updateOrderDetails() {
+      const summaryList = document.getElementById('orderSummaryList');
+      summaryList.innerHTML = '';
+      let total = 0;
+      let hasItems = false;
+
+      document.querySelectorAll('.menu-item').forEach(item => {
+        const name = item.getAttribute('data-name');
+        const price = parseFloat(item.getAttribute('data-price'));
+        const qty = parseInt(item.querySelector('.qty').textContent);
+
+        if (qty > 0) {
+          hasItems = true;
+          const itemTotal = price * qty;
+          total += itemTotal;
+
+          const li = document.createElement('li');
+          li.innerHTML = `<span>${name} × ${qty}</span><span>₹${itemTotal}</span>`;
+          summaryList.appendChild(li);
+        }
+      });
+
+      if (!hasItems) {
+        summaryList.innerHTML = '<li class="empty-msg">No items selected yet.</li>';
+      }
+
+      document.getElementById('total').textContent = '₹' + total;
+    }
+
+    function sendOrder(method) {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+
+      if (!name || !phone || !address) {
+        alert("Please enter your name, mobile number, and delivery address.");
+        return;
+      }
+
+      let orderLines = [];
+      let total = 0;
+
+      document.querySelectorAll('.menu-item').forEach(item => {
+        const itemName = item.getAttribute('data-name');
+        const price = parseFloat(item.getAttribute('data-price'));
+        const qty = parseInt(item.querySelector('.qty').textContent);
+        if (qty > 0) {
+          const itemTotal = price * qty;
+          total += itemTotal;
+          orderLines.push(`• ${itemName} x ${qty} = ₹${itemTotal}`);
+        }
+      });
+
+      if (orderLines.length === 0) {
+        alert("Please select at least one item (Milk, Curd, or Paneer).");
+        return;
+      }
+
+      const message =
+        `*New Dairy Order*\n\n` +
+        `*Customer:* ${name}\n` +
+        `*Mobile:* ${phone}\n` +
+        `*Address:* ${address}\n\n` +
+        `*Order Details:*\n${orderLines.join('\n')}\n\n` +
+        `*Total Amount:* ₹${total}`;
+
+      const encodedMsg = encodeURIComponent(message);
+
+      if (method === 'whatsapp') {
+        window.open(`https://wa.me{MY_WHATSAPP_NUMBER}?text=${encodedMsg}`, '_blank');
+      } else if (method === 'email') {
+        const subject = encodeURIComponent(`New Dairy Order from ${name}`);
+        window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${encodedMsg}`;
+      }
+    }
+  </script>
+
+</body>
+</html>
