@@ -1,9 +1,66 @@
 <!DOCTYPE html>
  </div>
         <nav>
-            <a href="index.html" class="active">Home</a>
-            <a href="services.html">Services</a>
-            <a href="order now.html">Order Now</a>
+           <style>
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    max-width: 880px;
+    margin: 16px auto;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #374151;
+    background-color: #f3f4f6;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    min-width: 105px;
+    text-align: center;
+    border-radius: 7px;
+    transition: all 0.2s ease;
+  }
+
+  nav a:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+    transform: translateY(-1px);
+  }
+
+  nav a.active {
+    background-color: #16a34a;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+  }
+
+  @media (max-width: 480px) {
+    nav {
+      gap: 6px;
+      padding: 8px;
+    }
+    nav a {
+      flex: 1;
+      min-width: auto;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+
+<nav>
+  <a href="index.html" class="active">Home</a>
+  <a href="services.html">Services</a>
+  <a href="order now.html">Order Now</a>
+</nav>
+
         </nav>
 
 <html lang="en">
